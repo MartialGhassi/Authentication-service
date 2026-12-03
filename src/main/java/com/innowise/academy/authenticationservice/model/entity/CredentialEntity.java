@@ -13,7 +13,7 @@ import lombok.Setter;
  * Login credentials of an account, mapped to the {@code credentials} table.
  *
  * <p>{@code userId} references the user in the User Service; it is not a foreign key
- * because each service owns its own database. {@code password} always holds a BCrypt
+ * because each service owns its own database. {@code passwordHash} always holds a BCrypt
  * hash, never the raw password.
  */
 @Entity
@@ -29,8 +29,8 @@ public class CredentialEntity extends BaseEntity {
     @Column(nullable = false, unique = true)
     private String username;
 
-    @Column(nullable = false)
-    private String password;
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
