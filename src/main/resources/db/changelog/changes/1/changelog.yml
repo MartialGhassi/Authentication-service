@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: AUTH-1-create-table-credentials
+      author: MartialGhassi
+      changes:
+        - sqlFile:
+            relativeToChangelogFile: true
+            path: AUTH-1-create-table-credentials.sql
+      rollback:
+        - dropTable:
+            tableName: credentials

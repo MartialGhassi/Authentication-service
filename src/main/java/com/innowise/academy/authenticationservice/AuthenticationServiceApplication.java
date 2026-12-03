@@ -1,4 +1,4 @@
-package com.innowize.academy.authenticationservice;
+package com.innowise.academy.authenticationservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
