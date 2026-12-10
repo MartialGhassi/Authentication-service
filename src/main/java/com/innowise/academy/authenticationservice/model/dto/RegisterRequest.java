@@ -1,5 +1,6 @@
 package com.innowise.academy.authenticationservice.model.dto;
 
+import com.innowise.academy.authenticationservice.validation.MaxBytes;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -9,8 +10,9 @@ import java.time.LocalDate;
 /**
  * Registration data: login credentials plus the profile created in the User Service.
  *
- * <p>The password is limited to 72 characters because BCrypt ignores everything
- * beyond 72 bytes.
+ * <p>The password is limited to 72 bytes in UTF-8 because BCrypt rejects longer
+ * inputs; {@code @Size} alone is not enough, since one character can take up to
+ * 4 bytes.
  *
  * @param username  the login name, unique across accounts
  * @param password  the raw password, only kept long enough to be hashed
@@ -21,7 +23,7 @@ import java.time.LocalDate;
  */
 public record RegisterRequest(
         @NotBlank @Size(min = 3, max = 50) String username,
-        @NotBlank @Size(min = 8, max = 72) String password,
+        @NotBlank @Size(min = 8, max = 72) @MaxBytes(72) String password,
         @NotBlank @Size(max = 100) String name,
         @NotBlank @Size(max = 100) String surname,
         @Past LocalDate birthDate,
